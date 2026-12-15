@@ -289,7 +289,7 @@
         '<td>' + (r.eligible ? '가능' : '탈락') + '</td>' +
         '<td class="num">' + E.fmtMoney(r.limit) + '</td>' +
         '<td class="num">' + pct(r.baseRate) + '%</td>' +
-        '<td class="num">−' + pct(r.discount) + '%p</td>' +
+        '<td class="num">' + (r.discount > 0 ? '−' + pct(r.discount) + '%p' : '—') + '</td>' +
         '<td class="num"><b>' + pct(r.rate) + '%</b></td>' +
         '<td class="num">' + E.fmtWon(r.monthlyInterest) + '</td>' +
       '</tr>';
@@ -348,15 +348,15 @@
     // 조건 요약
     var inp = res.input;
     var cond = [
-      '소득 ' + (inp.income ? E.fmtMoney(inp.income) : '-') + (E.isDualIncome(inp) ? '(맞벌이)' : ''),
-      '순자산 ' + (inp.assets ? E.fmtMoney(inp.assets) : '-'),
+      '소득 ' + (inp.income ? E.fmtMoney(inp.income) : '미입력') + (E.isDualIncome(inp) ? '(맞벌이)' : ''),
+      '순자산 ' + (inp.assets ? E.fmtMoney(inp.assets) : '미입력'),
       '보증금 ' + E.fmtMoney(inp.deposit),
       (inp.region === 'metro' ? '수도권' : inp.region === 'rural' ? '읍·면' : '비수도권')
     ].join('  ·  ');
     g.fillStyle = '#35414f';
     g.font = '500 26px ' + KR;
     g.fillText(cond, 72, y);
-    y += 56;
+    y += 50;
 
     // 카드 박스
     function box(yy, h) {
@@ -370,45 +370,45 @@
     }
 
     if (b) {
-      box(y, 300);
+      box(y, 286);
       g.fillStyle = '#b45309';
       g.font = '600 26px ' + KR;
-      g.fillText('최대 대출한도', 112, y + 62);
+      g.fillText('최대 대출한도', 112, y + 58);
       g.fillStyle = '#141b24';
-      g.font = '700 76px ' + KR;
-      g.fillText(E.fmtMoney(b.limit), 112, y + 148);
+      g.font = '700 74px ' + KR;
+      g.fillText(E.fmtMoney(b.limit), 112, y + 142);
       g.fillStyle = '#64717f';
       g.font = '500 24px ' + KR;
-      g.fillText(b.limitBasis + ' 적용', 112, y + 192);
+      g.fillText(b.limitBasis + ' 적용', 112, y + 184);
 
       g.fillStyle = '#2c4a6e';
       g.font = '700 44px ' + KR;
-      g.fillText('연 ' + pct(b.rate) + '%', 112, y + 262);
+      g.fillText('연 ' + pct(b.rate) + '%', 112, y + 248);
       g.fillStyle = '#35414f';
       g.font = '500 24px ' + KR;
       g.fillText('기본 ' + pct(b.baseRate) + '% − 우대 ' + pct(b.discount) + '%p · 월 이자 약 ' +
-        E.fmtWon(b.monthlyInterest), 320, y + 258);
-      y += 340;
+        E.fmtWon(b.monthlyInterest), 320, y + 244);
+      y += 316;
 
       // 4종 비교
       g.fillStyle = '#141b24';
       g.font = '600 28px ' + KR;
-      g.fillText('4종 비교', 72, y + 10);
-      y += 40;
+      g.fillText('4종 비교', 72, y + 4);
+      y += 30;
       res.results.forEach(function (r) {
-        box(y, 108);
+        box(y, 100);
         g.fillStyle = r.eligible ? '#141b24' : '#93a2b3';
         g.font = '600 30px ' + KR;
-        g.fillText(r.name, 112, y + 46);
+        g.fillText(r.name, 112, y + 42);
         g.fillStyle = r.eligible ? '#1d3350' : '#b3261e';
         g.font = '600 24px ' + KR;
-        g.fillText(r.eligible ? '가능' : '탈락', 112, y + 84);
+        g.fillText(r.eligible ? '가능' : '탈락', 112, y + 78);
         g.fillStyle = '#35414f';
         g.font = '500 26px ' + KR;
         g.textAlign = 'right';
-        g.fillText(E.fmtMoney(r.limit) + ' · 연 ' + pct(r.rate) + '%', W - 112, y + 66);
+        g.fillText(E.fmtMoney(r.limit) + ' · 연 ' + pct(r.rate) + '%', W - 112, y + 60);
         g.textAlign = 'left';
-        y += 120;
+        y += 110;
       });
     } else {
       box(y, 220);
