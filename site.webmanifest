@@ -1,0 +1,14 @@
+{
+  "name": "전세대출플랜 — 버팀목 전세대출 자격·금리·한도 판정기",
+  "short_name": "전세대출플랜",
+  "description": "신생아 특례·신혼부부전용·청년전용·일반 버팀목의 자격, 최대 한도, 적용금리, 월 예상 이자를 한 번에 판정합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#2c4a6e",
+  "lang": "ko-KR",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
